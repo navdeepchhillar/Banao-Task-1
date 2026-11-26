@@ -1,0 +1,434 @@
+{
+  "cleaning": {
+    "train_rows_raw": 11155,
+    "partner_feed_duplicates_dropped": 651,
+    "order_values_divided_by_100": [
+      700,
+      0
+    ],
+    "test_rows": 2096
+  },
+  "train_return_rate": 0.1142,
+  "split": {
+    "fit_rows": 8378,
+    "val_rows": 2126,
+    "val_returns": 245,
+    "fit_period": "2025-04..2026-03",
+    "val_period": "2026-04..2026-06"
+  },
+  "validation": {
+    "logreg": {
+      "roc_auc": 0.7874,
+      "roc_auc_ci95": [
+        0.755,
+        0.816
+      ],
+      "pr_auc": 0.4155
+    },
+    "gbm": {
+      "roc_auc": 0.7665,
+      "roc_auc_ci95": [
+        0.733,
+        0.796
+      ],
+      "pr_auc": 0.3692
+    },
+    "rule_prior_returns": {
+      "roc_auc": 0.5958,
+      "roc_auc_ci95": [
+        0.567,
+        0.625
+      ],
+      "pr_auc": 0.1711
+    },
+    "blend": {
+      "roc_auc": 0.7828,
+      "roc_auc_ci95": [
+        0.751,
+        0.812
+      ],
+      "pr_auc": 0.3994
+    }
+  },
+  "accuracy_trap": {
+    "predict_nobody_returns": 0.8848,
+    "leaky_model_using_pickup_columns": 0.9882,
+    "note": "Pickup/service columns are written after a return is raised; at dispatch they are blank (test file: NONE/INSTALL_BOOKED only, pickup 100% empty)."
+  },
+  "backtests": [
+    {
+      "quarter": "2025-10",
+      "n": 2082,
+      "returns": 225,
+      "gbm_auc": 0.7101,
+      "logreg_auc": 0.7671
+    },
+    {
+      "quarter": "2026-01",
+      "n": 2126,
+      "returns": 247,
+      "gbm_auc": 0.7502,
+      "logreg_auc": 0.7707
+    },
+    {
+      "quarter": "2026-04",
+      "n": 2126,
+      "returns": 245,
+      "gbm_auc": 0.7665,
+      "logreg_auc": 0.7874
+    }
+  ],
+  "chosen_model": "logreg",
+  "calibration_deciles": [
+    {
+      "d": 0,
+      "n": 213,
+      "mean_score": 0.013,
+      "actual_rate": 0.009
+    },
+    {
+      "d": 1,
+      "n": 213,
+      "mean_score": 0.024,
+      "actual_rate": 0.033
+    },
+    {
+      "d": 2,
+      "n": 212,
+      "mean_score": 0.035,
+      "actual_rate": 0.033
+    },
+    {
+      "d": 3,
+      "n": 213,
+      "mean_score": 0.046,
+      "actual_rate": 0.042
+    },
+    {
+      "d": 4,
+      "n": 212,
+      "mean_score": 0.058,
+      "actual_rate": 0.047
+    },
+    {
+      "d": 5,
+      "n": 213,
+      "mean_score": 0.074,
+      "actual_rate": 0.103
+    },
+    {
+      "d": 6,
+      "n": 212,
+      "mean_score": 0.098,
+      "actual_rate": 0.118
+    },
+    {
+      "d": 7,
+      "n": 213,
+      "mean_score": 0.132,
+      "actual_rate": 0.141
+    },
+    {
+      "d": 8,
+      "n": 212,
+      "mean_score": 0.196,
+      "actual_rate": 0.203
+    },
+    {
+      "d": 9,
+      "n": 213,
+      "mean_score": 0.416,
+      "actual_rate": 0.423
+    }
+  ],
+  "economics": {
+    "assumptions": {
+      "return_cost": 1150,
+      "call_cost": 45,
+      "call_prevents": 0.35,
+      "hold_cancel_rate": 0.12,
+      "orders_per_month": 700
+    },
+    "break_even_score_for_a_call": 0.1118,
+    "break_even_score_if_return_cost_600": 0.2143,
+    "validation_3_months": {
+      "call_nobody": {
+        "calls": 0,
+        "returns_in_called": 0,
+        "returns_prevented": 0.0,
+        "saved": 0,
+        "cost": 0,
+        "net": 0
+      },
+      "call_everyone": {
+        "calls": 2126,
+        "returns_in_called": 245,
+        "returns_prevented": 85.8,
+        "saved": 98612,
+        "cost": 95670,
+        "net": 2942
+      },
+      "call_if_score>=0.112_(Rs1150 break-even)": {
+        "calls": 640,
+        "returns_in_called": 165,
+        "returns_prevented": 57.7,
+        "saved": 66412,
+        "cost": 28800,
+        "net": 37612
+      },
+      "call_if_score>=0.214_(Rs600 break-even)": {
+        "calls": 277,
+        "returns_in_called": 104,
+        "returns_prevented": 36.4,
+        "saved": 41860,
+        "cost": 12465,
+        "net": 29395
+      },
+      "call_top_10pct": {
+        "calls": 213,
+        "returns_in_called": 90,
+        "returns_prevented": 31.5,
+        "saved": 36225,
+        "cost": 9585,
+        "net": 26640
+      },
+      "call_top_20pct": {
+        "calls": 426,
+        "returns_in_called": 133,
+        "returns_prevented": 46.6,
+        "saved": 53532,
+        "cost": 19170,
+        "net": 34362
+      },
+      "call_top_30pct": {
+        "calls": 638,
+        "returns_in_called": 163,
+        "returns_prevented": 57.0,
+        "saved": 65608,
+        "cost": 28710,
+        "net": 36898
+      }
+    },
+    "per_month_at_700_orders": {
+      "call_nobody": {
+        "calls": 0,
+        "returns_in_called": 0,
+        "returns_prevented": 0,
+        "saved": 0,
+        "cost": 0,
+        "net": 0
+      },
+      "call_everyone": {
+        "calls": 700,
+        "returns_in_called": 81,
+        "returns_prevented": 28,
+        "saved": 32469,
+        "cost": 31500,
+        "net": 969
+      },
+      "call_if_score>=0.112_(Rs1150 break-even)": {
+        "calls": 211,
+        "returns_in_called": 54,
+        "returns_prevented": 19,
+        "saved": 21867,
+        "cost": 9483,
+        "net": 12384
+      },
+      "call_if_score>=0.214_(Rs600 break-even)": {
+        "calls": 91,
+        "returns_in_called": 34,
+        "returns_prevented": 12,
+        "saved": 13783,
+        "cost": 4104,
+        "net": 9679
+      },
+      "call_top_10pct": {
+        "calls": 70,
+        "returns_in_called": 30,
+        "returns_prevented": 10,
+        "saved": 11927,
+        "cost": 3156,
+        "net": 8771
+      },
+      "call_top_20pct": {
+        "calls": 140,
+        "returns_in_called": 44,
+        "returns_prevented": 15,
+        "saved": 17626,
+        "cost": 6312,
+        "net": 11314
+      },
+      "call_top_30pct": {
+        "calls": 210,
+        "returns_in_called": 54,
+        "returns_prevented": 19,
+        "saved": 21602,
+        "cost": 9453,
+        "net": 12149
+      }
+    },
+    "val_orders": 2126,
+    "val_months_equiv": 3.04,
+    "sensitivity": [
+      {
+        "call_prevents": 0.2,
+        "return_cost": 600,
+        "threshold": 0.375,
+        "calls_per_month": 34,
+        "net_per_month": 805
+      },
+      {
+        "call_prevents": 0.2,
+        "return_cost": 1150,
+        "threshold": 0.196,
+        "calls_per_month": 102,
+        "net_per_month": 4040
+      },
+      {
+        "call_prevents": 0.35,
+        "return_cost": 600,
+        "threshold": 0.214,
+        "calls_per_month": 91,
+        "net_per_month": 3087
+      },
+      {
+        "call_prevents": 0.35,
+        "return_cost": 1150,
+        "threshold": 0.112,
+        "calls_per_month": 211,
+        "net_per_month": 12384
+      }
+    ]
+  },
+  "hold_vs_call_at_p0.30": {
+    "call_net": 76,
+    "hold_best_case_saving_before_lost_sales": 41,
+    "hold_good_orders_cancelled_per_100_holds": 8.4
+  },
+  "errors": {
+    "flagged": 640,
+    "flagged_precision": 0.258,
+    "returns_caught": 0.673,
+    "false_alarm_rate": 0.742,
+    "missed_returns": 80,
+    "missed_profile": {
+      "first_time_customers": 0.288,
+      "no_prior_returns": 0.962,
+      "prepaid": 0.488
+    },
+    "shield_share_of_flagged": 0.422
+  },
+  "segments": {
+    "shield_member=N": {
+      "n": 1648,
+      "rate": 0.089,
+      "auc": 0.765
+    },
+    "shield_member=Y": {
+      "n": 478,
+      "rate": 0.205,
+      "auc": 0.768
+    },
+    "sales_channel=app": {
+      "n": 706,
+      "rate": 0.12,
+      "auc": 0.761
+    },
+    "sales_channel=marketplace": {
+      "n": 569,
+      "rate": 0.128,
+      "auc": 0.793
+    },
+    "sales_channel=partner_outlet": {
+      "n": 269,
+      "rate": 0.097,
+      "auc": 0.793
+    },
+    "sales_channel=web": {
+      "n": 582,
+      "rate": 0.105,
+      "auc": 0.81
+    },
+    "payment_mode=cod": {
+      "n": 655,
+      "rate": 0.198,
+      "auc": 0.752
+    },
+    "payment_mode=emi": {
+      "n": 268,
+      "rate": 0.112,
+      "auc": 0.77
+    },
+    "payment_mode=prepaid_card": {
+      "n": 442,
+      "rate": 0.081,
+      "auc": 0.771
+    },
+    "payment_mode=prepaid_upi": {
+      "n": 761,
+      "rate": 0.064,
+      "auc": 0.752
+    },
+    "first_order": {
+      "n": 650,
+      "rate": 0.083,
+      "auc": 0.744
+    }
+  },
+  "test_scoring": {
+    "rows": 2096,
+    "mean_score": 0.1156,
+    "share_above_call_threshold": 0.327,
+    "expected_returns": 242.2
+  },
+  "top_drivers_logreg": [
+    [
+      "cat__payment_mode_cod",
+      0.795
+    ],
+    [
+      "num__customer_prior_returns",
+      0.597
+    ],
+    [
+      "cat__shield_member_Y",
+      0.483
+    ],
+    [
+      "cat__shield_member_N",
+      -0.48
+    ],
+    [
+      "num__promised_delivery_days",
+      0.429
+    ],
+    [
+      "cat__payment_mode_prepaid_upi",
+      -0.385
+    ],
+    [
+      "cat__sales_channel_marketplace",
+      0.298
+    ],
+    [
+      "cat__is_gift_Y",
+      0.292
+    ],
+    [
+      "cat__sales_channel_partner_outlet",
+      -0.292
+    ],
+    [
+      "cat__is_gift_N",
+      -0.289
+    ],
+    [
+      "num__discount_pct",
+      0.256
+    ],
+    [
+      "cat__state_TN",
+      -0.252
+    ]
+  ]
+}
